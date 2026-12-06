@@ -1,0 +1,11 @@
+2026-11-05T10:00:00Z srv-demo sshd[1]: Failed password for u0 from 198.51.100.50 port 45001 ssh2
+2026-11-05T10:00:01Z srv-demo sshd[2]: Failed password for u1 from 198.51.100.50 port 45002 ssh2
+2026-11-05T10:00:02Z srv-demo sshd[3]: Failed password for u2 from 198.51.100.50 port 45003 ssh2
+2026-11-05T10:00:03Z srv-demo sshd[4]: Failed password for u3 from 198.51.100.50 port 45004 ssh2
+2026-11-05T10:00:04Z srv-demo sshd[5]: Failed password for u4 from 198.51.100.50 port 45005 ssh2
+2026-11-05T10:00:05Z srv-demo sshd[6]: Failed password for alice from 198.51.100.50 port 45006 ssh2
+2026-11-05T10:00:06Z srv-demo sshd[7]: Failed password for alice from 198.51.100.50 port 45007 ssh2
+2026-11-05T10:00:07Z srv-demo sshd[8]: Failed password for alice from 198.51.100.50 port 45008 ssh2
+2026-11-05T10:00:08Z srv-demo sshd[9]: Failed password for alice from 198.51.100.50 port 45009 ssh2
+2026-11-05T10:00:09Z srv-demo sshd[10]: Failed password for alice from 198.51.100.50 port 45010 ssh2
+2026-11-05T10:00:10Z srv-demo sshd[11]: Accepted publickey for alice from 198.51.100.50 port 45011 ssh2: ED25519 SHA256:synthetic

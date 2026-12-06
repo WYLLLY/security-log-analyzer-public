@@ -1,0 +1,4 @@
+interface:
+  display_name: "SSH Log Parsing Review"
+  short_description: "Revoir parsing SSH, dates et normalisation"
+  default_prompt: "Utilise $ssh-log-parsing-review pour revoir le parsing SSH en lecture seule."

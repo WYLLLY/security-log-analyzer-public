@@ -1,0 +1,5 @@
+Nov  5 10:00:00 srv-demo sudo[1]: session opened
+Nov  5 10:00:01 srv-demo sshd[2]: Failed password for alice from 198.51.100.10 port 45001 ssh2
+Nov  5 10:00:02 srv-demo sshd[2]: pam_unix(sshd:auth): authentication failure; user=alice
+Nov  5 10:00:03 srv-demo sshd[2]: Accepted publickey for alice from 198.51.100.10 port 45001 ssh2: ED25519 SHA256:synthetic
+Nov  5 10:00:04 srv-demo sshd[2]: Disconnected from user alice 198.51.100.10 port 45001

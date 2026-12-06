@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security Log Milestone"
+  short_description: "Implémenter un milestone autorisé avec TDD"
+  default_prompt: "Utilise $security-log-milestone pour implémenter uniquement le milestone explicitement autorisé."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "CLI Report Review"
+  short_description: "Revoir CLI, rapports et robustesse fichiers"
+  default_prompt: "Utilise $cli-report-review pour revoir la CLI et les rapports en lecture seule."

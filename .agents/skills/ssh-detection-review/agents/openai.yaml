@@ -1,0 +1,4 @@
+interface:
+  display_name: "SSH Detection Review"
+  short_description: "Revoir règles SSH et fenêtres temporelles"
+  default_prompt: "Utilise $ssh-detection-review pour revoir la corrélation SSH en lecture seule."
