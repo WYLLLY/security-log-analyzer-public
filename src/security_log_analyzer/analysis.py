@@ -22,6 +22,9 @@ from security_log_analyzer.reporting import Json, alert_json, to_json
 from security_log_analyzer.rules import RULESET_VERSION
 from security_log_analyzer.timestamps import TimestampContext
 
+MAX_INPUT_BYTES = 1024**3
+MAX_REPORT_BYTES = 128 * 1024**2
+
 
 class DigestReader:
     def __init__(self, stream: BinaryIO, size: int) -> None:
@@ -90,6 +93,7 @@ def analyze_files(
     with ExitStack() as stack:
         streams: list[tuple[Path, BinaryIO, os.stat_result, DigestReader]] = []
         seen: set[tuple[int, int]] = set()
+        total_input_bytes = 0
         for path in paths:
             descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
             stream = stack.enter_context(os.fdopen(descriptor, "rb"))
@@ -99,6 +103,9 @@ def analyze_files(
             identity = (initial.st_dev, initial.st_ino)
             if identity in seen:
                 raise InputError("Duplicate physical input file")
+            total_input_bytes += initial.st_size
+            if total_input_bytes > MAX_INPUT_BYTES:
+                raise InputError("Input byte budget exceeded; analyze smaller batches")
             seen.add(identity)
             streams.append((path, stream, initial, DigestReader(stream, initial.st_size)))
         spool = stack.enter_context(TemporaryFile(mode="w+", encoding="utf-8"))
@@ -107,10 +114,15 @@ def analyze_files(
             _events(reader, f"src-{i:03}", context, stats)
             for i, (_, _, _, reader) in enumerate(streams, 1)
         ]
+        report_bytes = 0
         for alert in detect(merge_events(sources), config):
             stats.alerts += 1
             stats.alerts_by_rule[alert.rule_id] += 1
-            spool.write(json.dumps(alert_json(alert), sort_keys=True, ensure_ascii=True) + "\n")
+            line = json.dumps(alert_json(alert), sort_keys=True, ensure_ascii=True) + "\n"
+            report_bytes += len(line)  # ensure_ascii=True makes character and byte counts equal.
+            if report_bytes > MAX_REPORT_BYTES:
+                raise InputError("Report byte budget exceeded; analyze smaller batches")
+            spool.write(line)
         inputs: list[Json] = []
         for i, (path, opened_stream, initial, reader) in enumerate(streams, 1):
             if (
