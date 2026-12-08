@@ -87,3 +87,9 @@ Sources stables hors ligne, lecture bornée à leur taille initiale, SHA-256 des
 TDD Red → Green → Refactor, modèles immuables, parsing sans I/O, moteur indépendant du rendu et orchestration séparée. Voir le [résumé de vérification](docs/verification.md) et le [plan technique](docs/technical-plan.md).
 
 Benchmark million : scénario bénin à état borné, pas une garantie générale de débit/RSS. Tests mémoire 10k/100k et rendu fragmenté de 2 000 alertes. Limites : attaques lentes/distribuées, NAT/bastions, logs manquants/falsifiés, variantes inconnues, doublons et précision temporelle. Aucune attribution d'intention, commande, DNS, réseau ou action de blocage issue des logs.
+
+Les entrées sont limitées à 1 Gio cumulé par exécution, et le fichier temporaire
+d’alertes à 128 Mio. Dépasser un plafond arrête l’analyse sans publier de rapport
+partiel. Segmenter les gros journaux en conservant un recouvrement adapté aux
+fenêtres de détection. Les rapports peuvent contenir chemins, adresses IP et
+identifiants SSH : ne pas les diffuser sans relecture et anonymisation.

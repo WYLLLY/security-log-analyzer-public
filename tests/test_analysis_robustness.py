@@ -119,3 +119,33 @@ def test_installed_module_and_entrypoint(tmp_path: Path) -> None:
         check=False,
     )
     assert result.returncode == 0 and result.stdout.strip() == "0.1.0"
+
+
+def test_inputs_over_aggregate_budget_do_not_publish(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("security_log_analyzer.analysis.MAX_INPUT_BYTES", 8)
+    paths = [tmp_path / name for name in ("first", "second")]
+    for path in paths:
+        path.write_text("test\n")
+    output = tmp_path / "report.json"
+    result = CliRunner().invoke(app, ["analyze", *map(str, paths), "--json-output", str(output)])
+    assert result.exit_code == 2
+    assert "Input byte budget exceeded" in result.stderr
+    assert not output.exists()
+
+
+def test_alerts_over_spool_budget_do_not_publish(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("security_log_analyzer.analysis.MAX_REPORT_BYTES", 1)
+    source = tmp_path / "source"
+    source.write_text(LINE * 2)
+    output = tmp_path / "report.json"
+    result = CliRunner().invoke(
+        app,
+        ["analyze", str(source), "--failures-threshold", "2", "--json-output", str(output)],
+    )
+    assert result.exit_code == 2
+    assert "Report byte budget exceeded" in result.stderr
+    assert not output.exists()
