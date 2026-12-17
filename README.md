@@ -89,6 +89,8 @@ Sources stables hors ligne, lecture bornée à leur taille initiale, SHA-256 des
 .venv/bin/python scripts/benchmark.py --profile skewed --output benchmark-skewed.json
 ```
 
+The `skewed` profile checks alerts and their evidence, then separately measures peak SSH-002 crossing latency at 44, 1,004 and 10,004 active failures (maximum of three samples, excluding parsing and serialization).
+
 TDD Red → Green → Refactor, modèles immuables, parsing sans I/O, moteur indépendant du rendu et orchestration séparée. Voir le [résumé de vérification](docs/verification.md) et le [plan technique](docs/technical-plan.md).
 
 Benchmark million : scénario bénin à état borné, pas une garantie générale de débit/RSS. Tests mémoire 10k/100k et rendu fragmenté de 2 000 alertes. Limites : attaques lentes/distribuées, NAT/bastions, logs manquants/falsifiés, variantes inconnues, doublons et précision temporelle. Aucune attribution d'intention, commande, DNS, réseau ou action de blocage issue des logs.
