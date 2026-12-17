@@ -1,5 +1,9 @@
 # Security Log Analyzer
 
+This Python CLI reads SSH logs offline and emits timestamped alerts with source
+evidence. The examples and benchmarks use synthetic logs. See the installation
+commands below for a local run.
+
 CLI Python 3.14 Blue Team pour analyser hors ligne des logs SSH/OpenSSH. Elle fournit des alertes explicables et leurs preuves source/ligne ; elle ne prouve pas une compromission et ne détecte pas toutes les attaques.
 
 Les trois jalons couvrent le parsing, la détection et les rapports. L’analyse reste locale et hors ligne. Les fixtures sont exclusivement synthétiques.
@@ -82,7 +86,10 @@ Sources stables hors ligne, lecture bornée à leur taille initiale, SHA-256 des
 .venv/bin/ruff format --check .
 .venv/bin/mypy
 .venv/bin/python scripts/benchmark.py --output benchmark-local.json
+.venv/bin/python scripts/benchmark.py --profile skewed --output benchmark-skewed.json
 ```
+
+The `skewed` profile checks alerts and their evidence, then separately measures peak SSH-002 crossing latency at 44, 1,004 and 10,004 active failures (maximum of three samples, excluding parsing and serialization).
 
 TDD Red → Green → Refactor, modèles immuables, parsing sans I/O, moteur indépendant du rendu et orchestration séparée. Voir le [résumé de vérification](docs/verification.md) et le [plan technique](docs/technical-plan.md).
 
